@@ -1,0 +1,52 @@
+debug = false
+
+logLevel = "ERROR"
+defaultEntryPoints = ["https","http"]
+
+[entryPoints]
+  [entryPoints.http]
+  address = ":80"
+    [entryPoints.http.redirect]
+    entryPoint = "https"
+  [entryPoints.https]
+  address = ":443"
+    [entryPoints.https.tls]
+      [[entryPoints.https.tls.certificates]]
+      certFile = "certs/garminbygis.com.crt"
+      keyFile  = "certs/garminbygis.com.pem"
+#      [[entryPoints.https.tls.certificates]]
+#      certFile = "certs/alive.store.crt"
+#      keyFile  = "certs/alive.store.pem"
+      [[entryPoints.https.tls.certificates]]
+      certFile = "certs/alive.store-2021.crt"
+      keyFile  = "certs/alive.store-2021.pem"     
+
+[retry]
+
+[docker]
+endpoint = "unix:///var/run/docker.sock"
+
+# Specify root domain
+domain = "alive.store"
+watch = true
+exposedByDefault = false
+
+[acme]
+email = "devops@maqe.com"
+storage = "acme.json"
+entryPoint = "https"
+onHostRule = true
+
+# Specify ACME domains (multiple domains with wildcards allowed)
+#[[acme.domains]]
+#  main = "garminbygis.com"
+#  sans = ["www.garminbygis.com"]
+
+[[acme.domains]]
+  main = "alive.store"
+  sans = ["www.alive.store"]
+
+# Specify DNS Challenge Provider
+[acme.httpChallenge]
+  entryPoint = "http"
+
