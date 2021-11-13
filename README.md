@@ -24,4 +24,4 @@ sudo bash setup.sh nginx-proxy # OR sudo bash setup.sh traefik (config needed be
 
 ### How do I get set up? ###
 * Git clone using deploy user: `git clone https://github.com/yanaphats/proxy.git /var/www/proxy && cd /var/www/proxy`
-* Deploy Docker Compose as current user: `bash setup.sh nginx` or `sh bash setup.sh traefik`
+* Deploy Docker Compose as current user: `sh setup.sh nginx` or `sh setup.sh traefik`
