@@ -12,14 +12,8 @@ defaultEntryPoints = ["https","http"]
   address = ":443"
     [entryPoints.https.tls]
       [[entryPoints.https.tls.certificates]]
-      certFile = "certs/garminbygis.com.crt"
-      keyFile  = "certs/garminbygis.com.pem"
-#      [[entryPoints.https.tls.certificates]]
-#      certFile = "certs/alive.store.crt"
-#      keyFile  = "certs/alive.store.pem"
-      [[entryPoints.https.tls.certificates]]
-      certFile = "certs/alive.store-2021.crt"
-      keyFile  = "certs/alive.store-2021.pem"     
+      certFile = "certs/cert.crt"
+      keyFile  = "certs/cert.pem"
 
 [retry]
 
@@ -38,13 +32,9 @@ entryPoint = "https"
 onHostRule = true
 
 # Specify ACME domains (multiple domains with wildcards allowed)
-#[[acme.domains]]
-#  main = "garminbygis.com"
-#  sans = ["www.garminbygis.com"]
-
 [[acme.domains]]
-  main = "alive.store"
-  sans = ["www.alive.store"]
+  main = "sarantraivich.com"
+  sans = ["www.sarantraivich.com"]
 
 # Specify DNS Challenge Provider
 [acme.httpChallenge]
