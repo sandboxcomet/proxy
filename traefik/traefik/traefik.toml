@@ -21,12 +21,12 @@ defaultEntryPoints = ["https","http"]
 endpoint = "unix:///var/run/docker.sock"
 
 # Specify root domain
-domain = "alive.store"
+domain = "ys.co.th"
 watch = true
 exposedByDefault = false
 
 [acme]
-email = "devops@maqe.com"
+email = "devops@ys.co.th"
 storage = "acme.json"
 entryPoint = "https"
 onHostRule = true
