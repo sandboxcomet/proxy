@@ -6,14 +6,14 @@ defaultEntryPoints = ["https","http"]
 [entryPoints]
   [entryPoints.http]
   address = ":80"
-#     [entryPoints.http.redirect]
-#     entryPoint = "https"
-#   [entryPoints.https]
-#   address = ":443"
-#     [entryPoints.https.tls]
-#       [[entryPoints.https.tls.certificates]]
-#       certFile = "certs/cert.crt"
-#       keyFile  = "certs/cert.pem"
+    [entryPoints.http.redirect]
+    entryPoint = "https"
+  [entryPoints.https]
+  address = ":443"
+    [entryPoints.https.tls]
+      [[entryPoints.https.tls.certificates]]
+      certFile = "certs/cert.crt"
+      keyFile  = "certs/cert.pem"
 
 [retry]
 
@@ -21,7 +21,7 @@ defaultEntryPoints = ["https","http"]
 endpoint = "unix:///var/run/docker.sock"
 
 # Specify root domain
-domain = "ys.co.th"
+domain = "sarantraivich.com"
 watch = true
 exposedByDefault = false
 
