@@ -15,14 +15,13 @@ services:
       - "80:80"
       - "443:443"
       - "8080:8080"
-    user: ${CURRENT_UID}
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./traefik/traefik.toml:/traefik.toml
-      - ./traefik/acme.json:/acme.json
-      - ./traefik/certs:/certs
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
 
-networks:
-  default:
-    external:
-      name: production_network
+  whoami:
+    image: "traefik/whoami"
+    container_name: "simple-service"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fontend.rule=Host(`sarantraivich.com`)"
+      - "traefik.http.routers.fontend.entrypoints=web"
