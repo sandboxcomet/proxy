@@ -25,5 +25,5 @@ services:
     container_name: "whoami"
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`ys.co.th`)"
+      - "traefik.http.routers.whoami.rule=Host(`ys.co.th/whoami`)"
       - "traefik.http.routers.whoami.entrypoints=web"
