@@ -4,12 +4,12 @@ services:
     image: "traefik"
     container_name: "traefik"
     command:
-      - "--log.level=DEBUG"
+      # - "--log.level=DEBUG"
       - "--api.insecure=true"
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
-      - "--entrypoints.websecure.address=:443"
+      # - "--entrypoints.websecure.address=:443"
     restart: always
     ports:
       - "80:80"
