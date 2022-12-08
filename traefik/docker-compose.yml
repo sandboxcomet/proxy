@@ -20,3 +20,7 @@ services:
       - "./traefik/traefik.toml:/traefik.toml"
       - "./traefik/acme.json:/acme.json"
       - "./traefik/certs:/certs"
+networks:
+  default:
+    name: staging_network
+    external: true
