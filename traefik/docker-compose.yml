@@ -20,7 +20,10 @@ services:
       # - "./traefik/traefik.toml:/traefik.toml"
       # - "./traefik/acme.json:/acme.json"
       # - "./traefik/certs:/certs"
-networks:
-  default:
-    name: staging_network
-    external: true
+  whoami:
+    image: "traefik/whoami"
+    container_name: "whoami"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`whoami.localhost`)"
+      - "traefik.http.routers.whoami.entrypoints=web"
