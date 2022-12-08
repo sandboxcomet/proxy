@@ -21,7 +21,7 @@ defaultEntryPoints = ["https","http"]
 endpoint = "unix:///var/run/docker.sock"
 
 # Specify root domain
-domain = "sarantraivich.com"
+domain = "ys.co.th"
 watch = true
 exposedByDefault = false
 
@@ -33,8 +33,8 @@ onHostRule = true
 
 # Specify ACME domains (multiple domains with wildcards allowed)
 [[acme.domains]]
-  main = "sarantraivich.com"
-  sans = ["www.sarantraivich.com"]
+  main = "ys.co.th"
+  sans = ["www.ys.co.th"]
 
 # Specify DNS Challenge Provider
 [acme.httpChallenge]
