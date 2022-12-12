@@ -20,13 +20,13 @@ services:
       # - "./traefik/traefik.toml:/traefik.toml"
       # - "./traefik/acme.json:/acme.json"
       # - "./traefik/certs:/certs"
-  # whoami:
-  #   image: "traefik/whoami"
-  #   container_name: "whoami"
-  #   labels:
-  #     - "traefik.enable=true"
-  #     - "traefik.http.routers.whoami.rule=Host(`ys.co.th`) && PathPrefix(`/whoami`)"
-  #     - "traefik.http.routers.whoami.entrypoints=web"
+  whoami:
+    image: "traefik/whoami"
+    container_name: "whoami"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.whoami.rule=Host(`ys.co.th`) && PathPrefix(`/whoami`)"
+      - "traefik.http.routers.whoami.entrypoints=web"
 
 networks:
   default:
