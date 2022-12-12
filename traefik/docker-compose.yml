@@ -11,6 +11,7 @@ services:
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
+      - "--api.dashboard=true"
     restart: always
     ports:
       - "80:80"
@@ -28,8 +29,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.whoami.rule=Host(`ys.co.th`) && PathPrefix(`/whoami`)"
       - "traefik.http.routers.whoami.entrypoints=web"
+      
 
-# networks:
-#   default:
-#     name: staging_network
-#     external: true
+networks:
+  default:
+    name: staging_network
+    external: true
