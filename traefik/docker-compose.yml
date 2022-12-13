@@ -18,6 +18,10 @@ services:
       - "--providers.docker.swarmModeRefreshSeconds=15s"
       - "--api.dashboard=true"
     restart: always
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - default
     ports:
       - "80:80"
       - "443:443"
@@ -25,7 +29,7 @@ services:
     user: ${CURRENT_UID}
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-      - "./traefik/traefik.toml:/traefik.toml"
+      # - "./traefik/traefik.toml:/traefik.toml"
       # - "./traefik/acme.json:/acme.json"
       # - "./traefik/certs:/certs"
   whoami:
