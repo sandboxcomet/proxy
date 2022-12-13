@@ -22,9 +22,10 @@ services:
       - "80:80"
       - "443:443"
       - "8080:8080"
+    user: ${CURRENT_UID}
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-      # - "./traefik/traefik.toml:/traefik.toml"
+      - "./traefik/traefik.toml:/traefik.toml"
       # - "./traefik/acme.json:/acme.json"
       # - "./traefik/certs:/certs"
   whoami:
@@ -34,8 +35,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.whoami.rule=Host(`ys.co.th`) && PathPrefix(`/whoami`)"
       - "traefik.http.routers.whoami.entrypoints=web"
-      
-
+  
 networks:
   default:
     name: staging_network
