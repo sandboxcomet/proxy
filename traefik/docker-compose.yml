@@ -12,10 +12,10 @@ services:
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
-      - "--providers.providersThrottleDuration=2s"
+      # - "--providers.providersThrottleDuration=2s"
       - "--providers.docker.watch=true"
-      - "--providers.docker.swarmMode=true"
-      - "--providers.docker.swarmModeRefreshSeconds=15s"
+      # - "--providers.docker.swarmMode=true"
+      # - "--providers.docker.swarmModeRefreshSeconds=15s"
       - "--api.dashboard=true"
     restart: always
     security_opt:
@@ -29,9 +29,6 @@ services:
     user: ${CURRENT_UID}
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-      # - "./traefik/traefik.toml:/traefik.toml"
-      # - "./traefik/acme.json:/acme.json"
-      # - "./traefik/certs:/certs"
   whoami:
     image: "traefik/whoami"
     container_name: "whoami"
