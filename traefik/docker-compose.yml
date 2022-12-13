@@ -4,7 +4,7 @@ services:
     image: "traefik:v2.4.8"
     container_name: "traefik"
     command:
-      # - "--log.level=DEBUG"
+      - "--log.level=DEBUG"
       - "--api=true"
       - "--api.insecure=true"
       - "--providers.docker=true"
