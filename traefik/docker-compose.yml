@@ -3,25 +3,26 @@ services:
   traefik:
     image: "traefik:v2.4.8"
     container_name: "traefik"
-    command:
+    labels:
+      - "traefik.http.services.traefik.loadbalancer.server.port=8080"
+    # command:
       - "--log.level=DEBUG"
       - "--api=true"
       - "--api.insecure=true"
       - "--providers.docker=true"
-      # - "--providers.docker.network=default"
-      # - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=default"
+    #   - "--providers.docker.exposedbydefault=false"
+      - "--providers.file.directory=/etc/traefik/"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
       - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
-      # - "--providers.providersThrottleDuration=2s"
+    #   # - "--providers.providersThrottleDuration=2s"
       - "--providers.docker.watch=true"
-      # - "--providers.docker.swarmMode=true"
-      # - "--providers.docker.swarmModeRefreshSeconds=15s"
+    #   # - "--providers.docker.swarmMode=true"
+    #   # - "--providers.docker.swarmModeRefreshSeconds=15s"
       - "--api.dashboard=true"
     restart: always
-    security_opt:
-      - no-new-privileges:true
     networks:
       - default
     ports:
@@ -30,16 +31,11 @@ services:
       - "8080:8080"
     user: ${CURRENT_UID}
     volumes:
+      - "./traefik.yml:/etc/traefik/traefik.yml"
+      - "./tls.yml:/etc/traefik/tls.yml"
+      - "./certs:/etc/ssl/traefik"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
-  whoami:
-    image: "traefik/whoami"
-    container_name: "whoami"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`ys.co.th`) && PathPrefix(`/whoami`)"
-      - "traefik.http.routers.whoami.entrypoints=web"
-  
 networks:
   default:
-    name: staging_network
+    name: production_network
     external: true

@@ -1,7 +1,15 @@
 #!/bin/bash
 
-cd $1
-if [ $1 == "traefik" ]; then
+if [ $1 ];
+then
+	provider=${1}
+else
+	provider="traefik"
+fi
+
+cd $provider
+
+if [ $provider == "traefik" ]; then
     touch traefik/acme.json
     chmod 600 traefik/acme.json
 fi
