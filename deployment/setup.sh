@@ -33,10 +33,12 @@ fi
 cd ..
 cd $provider
 
-if [ $provider == "traefik" ]; then
-    touch traefik/acme.json
-    chmod 600 traefik/acme.json
-fi
+ls
 
-cp docker-compose.${environment}.yml docker-compose.yml
-CURRENT_UID=$(id -u):$(id -g) docker-compose up -d --build --remove-orphans
+# if [ $provider == "traefik" ]; then
+#     touch traefik/acme.json
+#     chmod 600 traefik/acme.json
+# fi
+
+# cp docker-compose.${environment}.yml docker-compose.yml
+# CURRENT_UID=$(id -u):$(id -g) docker-compose up -d --build --remove-orphans
