@@ -5,22 +5,17 @@ services:
     container_name: "traefik"
     labels:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
-    # command:
+    command:
       - "--log.level=DEBUG"
       - "--api=true"
-      - "--api.insecure=true"
       - "--providers.docker=true"
       - "--providers.docker.network=default"
-    #   - "--providers.docker.exposedbydefault=false"
       - "--providers.file.directory=/etc/traefik/"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
       - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
-    #   # - "--providers.providersThrottleDuration=2s"
       - "--providers.docker.watch=true"
-    #   # - "--providers.docker.swarmMode=true"
-    #   # - "--providers.docker.swarmModeRefreshSeconds=15s"
       - "--api.dashboard=true"
     restart: always
     networks:

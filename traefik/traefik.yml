@@ -7,6 +7,8 @@ api:
 entryPoints:
   http:
     address: ":80"
+    entryPoints:
+      - https
   https:
     address: ":443"
 
