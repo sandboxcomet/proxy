@@ -30,7 +30,6 @@ else
 	provider="traefik"
 fi
 
-cd ..
 cd $provider
 
 ls
