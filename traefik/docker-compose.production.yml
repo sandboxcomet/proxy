@@ -7,21 +7,17 @@ services:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
     command:
       # - "--log.level=DEBUG"
-      # - "--api=true"
+      - "--api=true"
       - "--providers.docker=true"
-      # - "--providers.docker.network=default"
+      - "--providers.docker.network=default"
       - "--providers.file.directory=/etc/traefik/"
-      # - "--entrypoints.web.address=:80"
-      # - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
-      # - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
-      # - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
-      # - "--entrypoints.websecure.address=:443"
-      # - "--providers.docker.watch=true"
-      # - "--api.dashboard=true"
       - "--entrypoints.web.address=:80"
-      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
-      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
+      - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
       - "--entrypoints.websecure.address=:443"
+      - "--providers.docker.watch=true"
+      - "--api.dashboard=true"
     restart: always
     networks:
       - default

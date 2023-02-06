@@ -1,13 +1,13 @@
 logLevel: INFO
 
 api:
-  insecure: true
+  # insecure: true
   dashboard: true
 
 entryPoints:
-  http:
+  web:
     address: ":80"
-  https:
+  websecure:
     address: ":443"
 
 providers:
