@@ -26,7 +26,7 @@ watch = true
 exposedByDefault = false
 
 [acme]
-email = "devops@ys.co.th"
+email = "devops@sandbox.co.th"
 storage = "acme.json"
 entryPoint = "https"
 onHostRule = true
