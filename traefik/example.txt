@@ -1,0 +1,11 @@
+ labels:
+      - "traefik.enable=true"
+      - "treakfik.docker.network=default"
+      - "traefik.http.routers.app-http.entrypoints=http"
+      - "traefik.http.routers.app-http.rule=Host(`sandbox.co.th`) || Host(`www.sandbox.co.th`)"
+      - "traefik.http.routers.app-http.middlewares=app-https"
+      - "traefik.http.middlewares.app-https.redirectscheme.scheme=https"
+      - "traefik.http.routers.app.entrypoints=https"
+      - "traefik.http.routers.app.rule=Host(`sandbox.co.th`) || Host(`www.sandbox.co.th`)"
+      - "traefik.http.routers.app.tls=true"
+      - "traefik.http.services.app.loadbalancer.server.port=8080"
