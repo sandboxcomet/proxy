@@ -1,1 +1,1 @@
-docker-compose -d --build up
+docker-compose up -d --build
