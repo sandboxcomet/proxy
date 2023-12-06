@@ -1,7 +1,7 @@
 version: "3.3"
 services:
   traefik:
-    image: "traefik:v2.4.8"
+    image: "traefik:v2.10"
     container_name: "traefik"
     labels:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
@@ -25,11 +25,12 @@ services:
       - "80:80"
       - "443:443"
       - "8080:8080"
-    user: ${CURRENT_UID}
+    # user: ${CURRENT_UID}
     volumes:
       - "./traefik.yml:/etc/traefik/traefik.yml"
       - "./tls.yml:/etc/traefik/tls.yml"
       - "./certs:/etc/ssl/traefik"
+      - "./logs:/var/log/traefik"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
 networks:
   default:

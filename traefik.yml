@@ -10,6 +10,10 @@ entryPoints:
   https:
     address: ":443"
 
+accessLog:
+  filePath: "/var/log/traefik/access.log"
+  bufferingSize: 100
+
 providers:
   file:
     filename: /etc/traefik/tls.yml
