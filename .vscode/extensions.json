@@ -1,0 +1,23 @@
+{
+    "recommendations": [
+      "GitHub.copilot",
+      "GitHub.copilot-chat",
+      "eamodio.gitlens",
+      "atlassian.atlascode",
+      "alefragnani.project-manager",
+      "PKief.material-icon-theme",
+      "PKief.material-product-icons",
+      "Postman.postman-for-vscode",
+      "esbenp.prettier-vscode",
+      "streetsidesoftware.code-spell-checker",
+      "FerrierBenjamin.fold-unfold-all-icone",
+      "formulahendry.auto-close-tag",
+      "formulahendry.auto-rename-tag",
+      "michelemelluso.code-beautifier",
+      "aaron-bond.better-comments",
+      "MohamedIbrahim.case-changing",
+      "ctcuff.font-preview",
+      "jock.svg",
+    ]
+  }
+  
