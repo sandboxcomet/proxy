@@ -1,2 +1,2 @@
 cd ..
-docker compose down --rmi all -v --remove-orphans
+docker-compose down --rmi all -v --remove-orphans
