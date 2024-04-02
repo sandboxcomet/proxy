@@ -6,3 +6,4 @@
 *.log
 ._*
 Thumbs.db
+certs/
