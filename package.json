@@ -1,0 +1,11 @@
+{
+  "name": "deploy",
+  "devDependencies": {},
+  "scripts": {
+    "deploy": "bash setup.sh",
+    "stop": "bash stop.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
