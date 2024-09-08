@@ -7,6 +7,20 @@
 # Stop the proxy
 1. run `sudo bash deployment/stop.sh`
 
+# In case have multiple domains
+1. paste the `cert_<domain>.crt` and `cert_<domain>.key` in the `certs` folder
+2. edit tls.yml and to add another certificate
+```yml
+tls:
+  certificates:
+    - certFile: /etc/ssl/traefik/cert.crt
+      keyFile: /etc/ssl/traefik/cert.key
+    # Add another certificate here
+    - certFile: /etc/ssl/traefik/cert_<domain>.crt
+      keyFile: /etc/ssl/traefik/cert_<domain>.key
+```
+
+
 
 ## Example of `label` of docker-compose.yml
 ```yml
