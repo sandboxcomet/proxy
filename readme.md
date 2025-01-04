@@ -2,10 +2,10 @@
 1. Clone the repository
 2. create `certs` folder in the root directory
 3. paste the `cert.crt` (certificate) and `cert.key` (private key) in the `certs` folder
-4. run `sudo bash deployment/setup.sh` to setup the proxy
+4. run `npm run deploy` to deploy the proxy
 
 # Stop the proxy
-1. run `sudo bash deployment/stop.sh`
+1. run `npm run stop` to stop the proxy
 
 # In case have multiple domains
 1. paste the `cert_<domain>.crt` and `cert_<domain>.key` in the `certs` folder
@@ -19,8 +19,6 @@ tls:
     - certFile: /etc/ssl/traefik/cert_<domain>.crt
       keyFile: /etc/ssl/traefik/cert_<domain>.key
 ```
-
-
 
 ## Example of `label` of docker-compose.yml
 ```yml
