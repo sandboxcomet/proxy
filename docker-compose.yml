@@ -2,7 +2,7 @@ version: "3.3"
 services:
   traefik:
     image: "traefik:v3.6.2"
-    container_name: "traefik"
+    container_name: "proxy"
     labels:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
     command:
