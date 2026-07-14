@@ -4,7 +4,7 @@
 3. paste the `cert.crt` (certificate) and `cert.key` (private key) in the `certs` folder
 4. run `npm run deploy`
 
-`setup.sh` asks for the `.env` values on the first run and writes the file itself (see
+`scripts/setup.sh` asks for the `.env` values on the first run and writes the file itself (see
 `.env.example` for what each one means), creates the `NETWORK_NAME` docker network if it is
 missing, and builds `tls.yml` from the certificates in `certs`.
 
@@ -23,7 +23,7 @@ DASHBOARD_HOST=traefik.example.com
 DASHBOARD_USER=admin
 DASHBOARD_PASSWORD=your-password
 ```
-`setup.sh` bcrypt-hashes the password before passing it to Traefik (Traefik rejects
+`scripts/setup.sh` bcrypt-hashes the password before passing it to Traefik (Traefik rejects
 plaintext passwords), so `npm run deploy` is all you need to run after editing `.env`.
 Changing the password means re-running `npm run deploy`.
 
@@ -36,7 +36,7 @@ Changing the password means re-running `npm run deploy`.
 1. paste the `<domain>.crt` and `<domain>.key` in the `certs` folder (both files must share the same name)
 2. run `npm run deploy`
 
-`setup.sh` scans `certs/` and regenerates `tls.yml` from what it finds, so certificates are
+`scripts/setup.sh` scans `certs/` and regenerates `tls.yml` from what it finds, so certificates are
 never listed by hand. `tls.yml` is gitignored — each server has its own set of certificates
 and updating them must not show up as a change in the repo.
 

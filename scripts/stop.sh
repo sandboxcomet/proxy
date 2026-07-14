@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # Compose needs the same variables to resolve docker-compose.yml (network name, labels).
 if [ -f .env ]; then
