@@ -1,37 +1,76 @@
-version: "3.3"
 services:
   traefik:
-    image: "traefik:v3.6.13"
+    image: "traefik:v3.7.7"
     container_name: "proxy"
     labels:
-      - "traefik.http.services.traefik.loadbalancer.server.port=8080"
-    command:
-      - "--log.level=DEBUG"
-      - "--api=true"
-      - "--providers.docker=true"
-      - "--providers.docker.network=default"
-      - "--providers.file.directory=/etc/traefik/"
-      - "--entrypoints.web.address=:80"
-      - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
-      - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
-      - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
-      - "--entrypoints.websecure.address=:443"
-      - "--providers.docker.watch=true"
-      - "--api.dashboard=true"
+      - "traefik.enable=true"
+      - "traefik.http.routers.dashboard.rule=Host(`${DASHBOARD_HOST}`)"
+      - "traefik.http.routers.dashboard.entrypoints=https"
+      - "traefik.http.routers.dashboard.tls=true"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
+      - "traefik.http.routers.dashboard.priority=100"
+      - "traefik.http.middlewares.dashboard-auth.basicauth.users=${DASHBOARD_AUTH}"
+    # Static configuration lives in traefik.yml (mounted below). Traefik reads that
+    # file at /etc/traefik/traefik.yml, so do not add a `command:` block here — CLI
+    # flags and the file are separate sources and the file wins.
     restart: always
+    environment:
+      - "TZ=${TZ:-Asia/Bangkok}"
+    # Traefik's own log goes to stdout; access logs go to ./logs/access (see log-rotator).
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - default
     ports:
       - "80:80"
       - "443:443"
-      - "8080:8080"
     volumes:
-      - "./traefik.yml:/etc/traefik/traefik.yml"
-      - "./tls.yml:/etc/traefik/tls.yml"
-      - "./certs:/etc/ssl/traefik"
+      - "./traefik.yml:/etc/traefik/traefik.yml:ro"
+      - "./tls.yml:/etc/traefik/tls.yml:ro"
+      - "./certs:/etc/ssl/traefik:ro"
       - "./logs:/var/log/traefik"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
+
+  # Traefik cannot roll its own log files: filePath is static and it never rotates.
+  # This keeps logs/access/current.log as a hard link to logs/access/<today>.log, and on
+  # the date change it links a fresh file and sends SIGUSR1 so Traefik reopens the path.
+  # `pid: service:traefik` is what lets it signal Traefik (PID 1) without the Docker socket.
+  log-rotator:
+    image: "traefik:v3.7.7"
+    container_name: "proxy-log-rotator"
+    restart: always
+    depends_on:
+      - traefik
+    pid: "service:traefik"
+    environment:
+      - "TZ=${TZ:-Asia/Bangkok}"
+      - "LOG_RETENTION_DAYS=${LOG_RETENTION_DAYS:-30}"
+    labels:
+      - "traefik.enable=false"
+    volumes:
+      - "./logs:/var/log/traefik"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        dir=/var/log/traefik/access
+        mkdir -p "$$dir"
+        while :; do
+          today="$$(date +%F)"
+          if [ "$$(stat -c %i "$$dir/current.log" 2>/dev/null || echo none)" != "$$(stat -c %i "$$dir/$$today.log" 2>/dev/null || echo missing)" ]; then
+            touch "$$dir/$$today.log"
+            ln -f "$$dir/$$today.log" "$$dir/current.log"
+            kill -USR1 1
+            echo "access log now writing to $$today.log"
+            find "$$dir" -name '*.log' -type f -mtime "+$$LOG_RETENTION_DAYS" -delete
+          fi
+          sleep 60
+        done
 networks:
   default:
-    name: production_network
+    name: ${NETWORK_NAME}
     external: true

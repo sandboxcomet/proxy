@@ -1,22 +1,36 @@
-logLevel: INFO
+log:
+  level: INFO
 
+# The dashboard is served on the `https` entrypoint through the `dashboard` router
+# defined in docker-compose.yml (BasicAuth + TLS). `insecure: true` would expose the
+# unauthenticated API on :8080 instead — never enable it here.
 api:
-  insecure: true
+  insecure: false
   dashboard: true
 
 entryPoints:
   http:
     address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: https
+          scheme: https
+          permanent: true
   https:
     address: ":443"
 
+# current.log is a hard link to logs/access/<today>.log, maintained by the log-rotator
+# service in docker-compose.yml — so this really writes into today's dated file.
+# No bufferingSize: it holds back that many lines before flushing, which on a quiet
+# server means recent requests are simply missing from the log.
 accessLog:
-  filePath: "/var/log/traefik/access.log"
-  bufferingSize: 100
+  filePath: "/var/log/traefik/access/current.log"
 
 providers:
   file:
     filename: /etc/traefik/tls.yml
+    watch: true
   docker:
     endpoint: unix:///var/run/docker.sock
     watch: true

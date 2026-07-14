@@ -6,5 +6,15 @@
 *.log
 ._*
 Thumbs.db
-certs/
+
+# Credentials and secrets
+.env
+.dashboard-auth
+tls.yml
+
+# vscode settings
 .vscode/
+
+# Traefik
+certs/
+logs/

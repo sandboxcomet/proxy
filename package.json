@@ -2,7 +2,7 @@
   "name": "deploy",
   "devDependencies": {},
   "scripts": {
-    "deploy": "bash setup.sh",
+    "setup": "bash setup.sh",
     "stop": "bash stop.sh"
   },
   "keywords": [],
