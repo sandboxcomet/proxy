@@ -57,7 +57,7 @@ logs/access/current.log   -> hard link to today's file
 ```
 The `log-rotator` service links a fresh file at each date change and signals Traefik to
 reopen it, so no restart is needed. Files older than `LOG_RETENTION_DAYS` are deleted.
-Note that the timestamps *inside* the log are UTC — only the file names follow `TZ`.
+Timestamps inside the log follow `TZ` as well, so they agree with the file they are in.
 
 Traefik's own (non-access) log stays on stdout, rotated by Docker (3 x 10MB):
 ```sh

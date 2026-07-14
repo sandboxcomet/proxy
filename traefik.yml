@@ -26,6 +26,12 @@ entryPoints:
 # server means recent requests are simply missing from the log.
 accessLog:
   filePath: "/var/log/traefik/access/current.log"
+  fields:
+    names:
+      # Traefik timestamps requests in UTC unless this field is dropped, in which case it
+      # falls back to local time (the container's TZ). Without it the times inside the log
+      # disagree with the date on the file they are written to.
+      StartUTC: drop
 
 providers:
   file:
