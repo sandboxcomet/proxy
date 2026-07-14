@@ -3,8 +3,46 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 if [ ! -f .env ]; then
+  if [ ! -t 0 ]; then
     echo "Missing .env — copy .env.example to .env and fill it in." >&2
     exit 1
+  fi
+
+  echo "No .env found. Create one now? [Y/n]"
+  read -r answer
+  case "${answer:-y}" in
+    [Nn]*) echo "Aborted — copy .env.example to .env and fill it in." >&2; exit 1 ;;
+  esac
+
+  # Values are written double-quoted with \ " $ ` escaped. This is the only form both
+  # parsers agree on: Compose's .env reader chokes on the shell's '\'' escaping, and an
+  # unquoted value would lose spaces and expand `$` when sourced back.
+  write_var() { # write_var <variable> <value>
+    printf '%s="%s"\n' "$1" "$(printf '%s' "$2" | sed -e 's/[\\"$`]/\\&/g')" >> .env
+  }
+  ask() { # ask <variable> <prompt> <default>
+    local value
+    read -r -p "$2 [$3]: " value
+    write_var "$1" "${value:-$3}"
+  }
+  ask_secret() {
+    local value=""
+    while [ -z "$value" ]; do
+      read -r -s -p "$2: " value; echo
+      [ -n "$value" ] || echo "  Password cannot be empty."
+    done
+    write_var "$1" "$value"
+  }
+
+  : > .env
+  chmod 600 .env
+  ask        DASHBOARD_HOST     "Dashboard hostname"                 "traefik.example.com"
+  ask        DASHBOARD_USER     "Dashboard username"                 "admin"
+  ask_secret DASHBOARD_PASSWORD "Dashboard password"
+  ask        NETWORK_NAME       "Docker network"                     "traefik"
+  ask        TZ                 "Timezone"                           "Asia/Bangkok"
+  ask        LOG_RETENTION_DAYS "Days to keep access logs"           "30"
+  echo "Wrote .env"
 fi
 set -a
 . ./.env
