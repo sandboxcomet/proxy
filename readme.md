@@ -2,8 +2,16 @@
 1. Clone the repository
 2. create `certs` folder in the root directory
 3. paste the `cert.crt` (certificate) and `cert.key` (private key) in the `certs` folder
-4. copy `.env.example` to `.env` and fill it in (see **Dashboard** below)
-5. run `npm run deploy` to deploy the proxy — it creates the `NETWORK_NAME` docker network if it does not exist yet
+4. run `npm run deploy`
+
+`setup.sh` asks for the `.env` values on the first run and writes the file itself (see
+`.env.example` for what each one means), creates the `NETWORK_NAME` docker network if it is
+missing, and builds `tls.yml` from the certificates in `certs`.
+
+If `certs` is empty it asks whether to continue: answering yes starts Traefik with its own
+self-signed certificate, which only makes sense when TLS is terminated upstream (a
+Cloudflare proxy, for instance). Otherwise it stops, since an empty `certs` folder is
+usually just a forgotten copy.
 
 # Dashboard
 The dashboard is served over HTTPS on `DASHBOARD_HOST` and protected by BasicAuth.
