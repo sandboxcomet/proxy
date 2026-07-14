@@ -3,7 +3,7 @@
 2. create `certs` folder in the root directory
 3. paste the `cert.crt` (certificate) and `cert.key` (private key) in the `certs` folder
 4. copy `.env.example` to `.env` and fill it in (see **Dashboard** below)
-5. run `npm run setup` to deploy the proxy — it creates the `NETWORK_NAME` docker network if it does not exist yet
+5. run `npm run deploy` to deploy the proxy — it creates the `NETWORK_NAME` docker network if it does not exist yet
 
 # Dashboard
 The dashboard is served over HTTPS on `DASHBOARD_HOST` and protected by BasicAuth.
@@ -16,8 +16,8 @@ DASHBOARD_USER=admin
 DASHBOARD_PASSWORD=your-password
 ```
 `setup.sh` bcrypt-hashes the password before passing it to Traefik (Traefik rejects
-plaintext passwords), so `npm run setup` is all you need to run after editing `.env`.
-Changing the password means re-running `npm run setup`.
+plaintext passwords), so `npm run deploy` is all you need to run after editing `.env`.
+Changing the password means re-running `npm run deploy`.
 
 `DASHBOARD_HOST` must be covered by one of the certificates in `certs`.
 
@@ -26,7 +26,7 @@ Changing the password means re-running `npm run setup`.
 
 # In case have multiple domains
 1. paste the `<domain>.crt` and `<domain>.key` in the `certs` folder (both files must share the same name)
-2. run `npm run setup`
+2. run `npm run deploy`
 
 `setup.sh` scans `certs/` and regenerates `tls.yml` from what it finds, so certificates are
 never listed by hand. `tls.yml` is gitignored — each server has its own set of certificates
