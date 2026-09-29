@@ -9,6 +9,10 @@ entryPoints:
     address: ":80"
   https:
     address: ":443"
+    transport:
+      respondingTimeouts:
+        # Match the file API's five-minute request timeout for large videos.
+        readTimeout: 5m
 
 accessLog:
   filePath: "/var/log/traefik/access.log"
