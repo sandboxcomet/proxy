@@ -8,10 +8,12 @@
 `.env.example` for what each one means), creates the `NETWORK_NAME` docker network if it is
 missing, and builds `tls.yml` from the certificates in `certs`.
 
-If `certs` is empty it asks whether to continue: answering yes starts Traefik with its own
-self-signed certificate, which only makes sense when TLS is terminated upstream (a
-Cloudflare proxy, for instance). Otherwise it stops, since an empty `certs` folder is
-usually just a forgotten copy.
+If there is no complete pair in `certs`, the setup can create `cert.crt` and `cert.key`
+from pasted PEM values. Paste the certificate (including any chain) first, then type
+`DONE` on its own line; repeat for the private key, whose input is hidden. Existing files
+are kept. When OpenSSL is available, it checks the PEM values and that the pair matches.
+You can also stop or continue with Traefik's self-signed certificate. A self-signed
+certificate does not work with Cloudflare Full (strict).
 
 # Dashboard
 The dashboard is served over HTTPS on `DASHBOARD_HOST` and protected by BasicAuth.

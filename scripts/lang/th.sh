@@ -1,7 +1,7 @@
 # Thai strings for scripts/setup.sh. Keys must match scripts/lang/en.sh.
 msg_text() {
   case "$1" in
-    menu_hint)      printf '%s' '(กด ↑/↓ แล้ว Enter)' ;;
+    menu_hint)      printf '%s' '(กด ↑/↓, j/k หรือเลขตัวเลือก แล้ว Enter)' ;;
     env_missing)    printf '%s' 'ไม่พบไฟล์ .env — ให้คัดลอก .env.example เป็น .env แล้วกรอกค่าให้ครบ' ;;
     env_create)     printf '%s' 'ยังไม่มีไฟล์ .env จะสร้างเลยไหม?' ;;
     env_yes)        printf '%s' 'สร้างเลย' ;;
@@ -18,7 +18,17 @@ msg_text() {
     var_missing)    printf '%s' 'ยังไม่ได้กำหนด %s ในไฟล์ .env' ;;
     net_create)     printf '%s' "ยังไม่มี docker network '%s' — กำลังสร้างให้" ;;
     creds_updated)  printf '%s' 'อัปเดตรหัสผ่าน dashboard แล้ว' ;;
-    no_certs)       printf '%s' 'ไม่พบใบรับรองใน certs/\nการรันต่อโดยไม่มีใบรับรองเหมาะกับกรณีที่ TLS ถูกจัดการที่ต้นทางอยู่แล้วเท่านั้น (เช่น Cloudflare proxy)' ;;
+    no_certs)       printf '%s' 'ไม่พบคู่ใบรับรองใน certs/\nสร้างไฟล์โดยวางใบรับรองและ private key หรือเลือกตัวเลือกอื่น' ;;
+    cert_create)    printf '%s' 'สร้างไฟล์โดยวางใบรับรองและ private key' ;;
+    cert_paste)     printf '%s' 'วางใบรับรอง PEM (รวม chain ถ้ามี) แล้วพิมพ์ DONE ในบรรทัดใหม่:' ;;
+    key_paste)      printf '%s' 'วาง private key แบบ PEM แล้วพิมพ์ DONE ในบรรทัดใหม่ (ไม่แสดงค่าที่พิมพ์):' ;;
+    cert_preserved) printf '%s' 'ใช้ไฟล์ %s ที่มีอยู่แล้ว' ;;
+    cert_created)   printf '%s' 'สร้าง %s แล้ว' ;;
+    cert_input_aborted) printf '%s' 'ข้อมูลสิ้นสุดก่อน DONE จึงไม่ได้เขียนไฟล์' ;;
+    cert_input_empty) printf '%s' 'ไม่ได้กรอกข้อมูล จึงไม่ได้เขียนไฟล์' ;;
+    cert_invalid)   printf '%s' 'PEM ของ %s ไม่ถูกต้อง จึงหยุดการติดตั้ง' ;;
+    cert_mismatch)  printf '%s' 'ใบรับรองและ private key ไม่ตรงกัน จึงหยุดการติดตั้ง' ;;
+    cert_write_failed) printf '%s' 'สร้าง %s ไม่สำเร็จ โดยจะไม่เขียนทับไฟล์เดิม' ;;
     cert_continue)  printf '%s' 'รันต่อโดยใช้ใบ self-signed ของ Traefik' ;;
     cert_stop)      printf '%s' 'หยุดก่อน (ยังไม่ได้วางใบรับรอง)' ;;
     no_certs_tty)   printf '%s' 'ไม่ได้รันบน terminal จึงไม่เดาให้ — วางไฟล์ <ชื่อ>.crt และ <ชื่อ>.key ใน certs/ ก่อน' ;;

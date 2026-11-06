@@ -2,7 +2,7 @@
 # placeholders and \n line breaks are expanded by msg() in setup.sh.
 msg_text() {
   case "$1" in
-    menu_hint)      printf '%s' '(use ↑/↓ and Enter)' ;;
+    menu_hint)      printf '%s' '(use ↑/↓, j/k, or an option number, then Enter)' ;;
     env_missing)    printf '%s' 'Missing .env — copy .env.example to .env and fill it in.' ;;
     env_create)     printf '%s' 'No .env found. Create one now?' ;;
     env_yes)        printf '%s' 'Create it' ;;
@@ -19,7 +19,17 @@ msg_text() {
     var_missing)    printf '%s' '%s is not set in .env' ;;
     net_create)     printf '%s' "Docker network '%s' does not exist — creating it." ;;
     creds_updated)  printf '%s' 'Dashboard credentials updated.' ;;
-    no_certs)       printf '%s' 'No certificates found in certs/.\nRunning without them only makes sense when TLS is terminated upstream (e.g. a Cloudflare proxy).' ;;
+    no_certs)       printf '%s' 'No complete certificate pair found in certs/.\nCreate the files by pasting your certificate and private key, or choose another option.' ;;
+    cert_create)    printf '%s' 'Create certificate files by pasting their contents' ;;
+    cert_paste)     printf '%s' 'Paste the PEM certificate (including any chain), then enter DONE on a new line:' ;;
+    key_paste)      printf '%s' 'Paste the PEM private key, then enter DONE on a new line (input is hidden):' ;;
+    cert_preserved) printf '%s' 'Keeping existing %s.' ;;
+    cert_created)   printf '%s' 'Created %s.' ;;
+    cert_input_aborted) printf '%s' 'Input ended before DONE; file was not written.' ;;
+    cert_input_empty) printf '%s' 'Input is empty; file was not written.' ;;
+    cert_invalid)   printf '%s' 'Invalid PEM for %s; deployment stopped.' ;;
+    cert_mismatch)  printf '%s' 'The certificate and private key do not match; deployment stopped.' ;;
+    cert_write_failed) printf '%s' 'Could not create %s; existing files are not overwritten.' ;;
     cert_continue)  printf '%s' "Continue with Traefik's self-signed certificate" ;;
     cert_stop)      printf '%s' 'Stop (certificates not copied in yet)' ;;
     no_certs_tty)   printf '%s' 'Not a terminal — refusing to guess. Add <name>.crt and <name>.key to certs/.' ;;
