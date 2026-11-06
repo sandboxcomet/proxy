@@ -12,8 +12,9 @@ If there is no complete pair in `certs`, the setup can create `cert.crt` and `ce
 from pasted PEM values. Paste the certificate first, then paste the private key when
 prompted; private key input is hidden. Each step completes after its PEM end line (press
 Enter if the paste did not include its final newline). To install a certificate chain,
-place the full chain in a `.crt` file instead. Existing files are kept. When OpenSSL is
-available, it checks the PEM values and that the pair matches.
+place the full chain in a `.crt` file instead. Existing files are kept. OpenSSL is
+required to check every pair's PEM format, matching public keys and expiration before
+deployment. This does not verify the issuer's trust chain or hostname coverage.
 You can also stop or continue with Traefik's self-signed certificate. A self-signed
 certificate does not work with Cloudflare Full (strict).
 

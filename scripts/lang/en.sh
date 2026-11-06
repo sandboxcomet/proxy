@@ -28,7 +28,10 @@ msg_text() {
     cert_input_aborted) printf '%s' 'Input ended before the PEM end line; file was not written.' ;;
     cert_input_empty) printf '%s' 'Input is empty; file was not written.' ;;
     cert_invalid)   printf '%s' 'Invalid PEM for %s; deployment stopped.' ;;
-    cert_mismatch)  printf '%s' 'The certificate and private key do not match; deployment stopped.' ;;
+    cert_mismatch)  printf '%s' 'Certificate and private key for %s do not match; deployment stopped.' ;;
+    cert_expired)   printf '%s' 'Certificate %s has expired; deployment stopped.' ;;
+    cert_valid)     printf '%s' 'Certificate %s: valid PEM, matching private key, not expired.' ;;
+    openssl_missing) printf '%s' 'OpenSSL is required to validate certificates; install it and retry.' ;;
     cert_write_failed) printf '%s' 'Could not create %s; existing files are not overwritten.' ;;
     cert_continue)  printf '%s' "Continue with Traefik's self-signed certificate" ;;
     cert_stop)      printf '%s' 'Stop (certificates not copied in yet)' ;;

@@ -196,6 +196,7 @@ if [ ${#pairs[@]} -eq 0 ]; then
   choose 2 "$(msg_text cert_create)" "$(msg_text cert_continue)" "$(msg_text cert_stop)"
   case "$CHOICE" in
     0)
+      command -v openssl >/dev/null 2>&1 || { msg openssl_missing >&2; exit 1; }
       # Finish each paste at its PEM end marker. Certificate chains can be installed
       # separately as a .crt file when a provider requires intermediate certificates.
       # Do not overwrite even a partial existing pair or follow a pre-existing symlink.
@@ -233,23 +234,16 @@ if [ ${#pairs[@]} -eq 0 ]; then
           printf '\n'
         fi
         if [ -z "$value" ]; then msg cert_input_empty >&2; exit 1; fi
-        if command -v openssl >/dev/null 2>&1; then
-          if [ "$kind" = crt ]; then
-            printf '%s' "$value" | openssl x509 -noout >/dev/null 2>&1 || { msg cert_invalid "$target" >&2; exit 1; }
-          else
-            printf '%s' "$value" | openssl pkey -noout -passin pass: >/dev/null 2>&1 || { msg cert_invalid "$target" >&2; exit 1; }
-          fi
+        if [ "$kind" = crt ]; then
+          printf '%s' "$value" | openssl x509 -noout >/dev/null 2>&1 || { msg cert_invalid "$target" >&2; exit 1; }
+        else
+          printf '%s' "$value" | openssl pkey -noout -passin pass: >/dev/null 2>&1 || { msg cert_invalid "$target" >&2; exit 1; }
         fi
         (umask 077; set -C; printf '%s' "$value" > "$target") || { msg cert_write_failed "$target" >&2; exit 1; }
         unset value line
         msg cert_created "$target"
       done
       [ -f certs/cert.crt ] && [ -f certs/cert.key ] || { msg cert_no_pair >&2; exit 1; }
-      if command -v openssl >/dev/null 2>&1; then
-        cert_public="$(openssl x509 -in certs/cert.crt -pubkey -noout 2>/dev/null)" || { msg cert_invalid certs/cert.crt >&2; exit 1; }
-        key_public="$(openssl pkey -in certs/cert.key -pubout -passin pass: 2>/dev/null)" || { msg cert_invalid certs/cert.key >&2; exit 1; }
-        [ "$cert_public" = "$key_public" ] || { msg cert_mismatch >&2; exit 1; }
-      fi
       pairs=(cert)
       ;;
     1)
@@ -265,6 +259,19 @@ if [ ${#pairs[@]} -eq 0 ]; then
     *) msg no_certs_stop >&2; exit 1 ;;
   esac
 fi
+
+# Check every pair, including files copied in before this run. These checks do not
+# establish the certificate's trust chain or whether it covers every routed hostname.
+command -v openssl >/dev/null 2>&1 || { msg openssl_missing >&2; exit 1; }
+for name in "${pairs[@]}"; do
+  crt="certs/$name.crt"
+  key="certs/$name.key"
+  cert_public="$(openssl x509 -in "$crt" -pubkey -noout 2>/dev/null)" || { msg cert_invalid "$crt" >&2; exit 1; }
+  key_public="$(openssl pkey -in "$key" -pubout -passin pass: 2>/dev/null)" || { msg cert_invalid "$key" >&2; exit 1; }
+  [ "$cert_public" = "$key_public" ] || { msg cert_mismatch "$name" >&2; exit 1; }
+  openssl x509 -in "$crt" -checkend 0 -noout >/dev/null 2>&1 || { msg cert_expired "$crt" >&2; exit 1; }
+  msg cert_valid "$name"
+done
 
 # Traefik serves the default certificate to clients whose SNI matches nothing else.
 default="${pairs[0]}"

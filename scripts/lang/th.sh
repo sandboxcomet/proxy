@@ -27,7 +27,10 @@ msg_text() {
     cert_input_aborted) printf '%s' 'ข้อมูลสิ้นสุดก่อนบรรทัด END จึงไม่ได้เขียนไฟล์' ;;
     cert_input_empty) printf '%s' 'ไม่ได้กรอกข้อมูล จึงไม่ได้เขียนไฟล์' ;;
     cert_invalid)   printf '%s' 'PEM ของ %s ไม่ถูกต้อง จึงหยุดการติดตั้ง' ;;
-    cert_mismatch)  printf '%s' 'ใบรับรองและ private key ไม่ตรงกัน จึงหยุดการติดตั้ง' ;;
+    cert_mismatch)  printf '%s' 'ใบรับรองและ private key ของ %s ไม่ตรงกัน จึงหยุดการติดตั้ง' ;;
+    cert_expired)   printf '%s' 'ใบรับรอง %s หมดอายุแล้ว จึงหยุดการติดตั้ง' ;;
+    cert_valid)     printf '%s' 'ใบรับรอง %s: รูปแบบ PEM ถูกต้อง private key ตรงกัน และยังไม่หมดอายุ' ;;
+    openssl_missing) printf '%s' 'ต้องติดตั้ง OpenSSL เพื่อตรวจใบรับรองก่อน แล้วจึงรันใหม่' ;;
     cert_write_failed) printf '%s' 'สร้าง %s ไม่สำเร็จ โดยจะไม่เขียนทับไฟล์เดิม' ;;
     cert_continue)  printf '%s' 'รันต่อโดยใช้ใบ self-signed ของ Traefik' ;;
     cert_stop)      printf '%s' 'หยุดก่อน (ยังไม่ได้วางใบรับรอง)' ;;
