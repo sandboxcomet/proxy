@@ -196,7 +196,8 @@ if [ ${#pairs[@]} -eq 0 ]; then
   choose 2 "$(msg_text cert_create)" "$(msg_text cert_continue)" "$(msg_text cert_stop)"
   case "$CHOICE" in
     0)
-      # Read PEM values until DONE so certificate chains can contain multiple blocks.
+      # Finish each paste at its PEM end marker. Certificate chains can be installed
+      # separately as a .crt file when a provider requires intermediate certificates.
       # Do not overwrite even a partial existing pair or follow a pre-existing symlink.
       for kind in crt key; do
         target="certs/cert.$kind"
@@ -204,19 +205,33 @@ if [ ${#pairs[@]} -eq 0 ]; then
           msg cert_preserved "$target"
           continue
         fi
-        if [ "$kind" = crt ]; then msg cert_paste; else msg key_paste; fi
+        if [ "$kind" = crt ]; then
+          msg cert_paste
+        else
+          tty_state="$(stty -g)"
+          stty -echo
+          trap 'stty "$tty_state" 2>/dev/null || true' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          msg key_paste
+        fi
         value=""
         while :; do
-          if [ "$kind" = key ]; then
-            IFS= read -r -s line || { msg cert_input_aborted >&2; exit 1; }
-          else
-            IFS= read -r line || { msg cert_input_aborted >&2; exit 1; }
-          fi
+          IFS= read -r line || { msg cert_input_aborted >&2; exit 1; }
           line="${line%$'\r'}"
-          [ "$line" = DONE ] && break
           value="${value}${line}"$'\n'
+          if [ "$kind" = crt ] && [ "$line" = '-----END CERTIFICATE-----' ]; then break; fi
+          if [ "$kind" = key ]; then
+            case "$line" in
+              '-----END PRIVATE KEY-----'|'-----END RSA PRIVATE KEY-----'|'-----END EC PRIVATE KEY-----'|'-----END ENCRYPTED PRIVATE KEY-----') break ;;
+            esac
+          fi
         done
-        [ "$kind" = key ] && printf '\n'
+        if [ "$kind" = key ]; then
+          stty "$tty_state"
+          trap - EXIT INT TERM
+          printf '\n'
+        fi
         if [ -z "$value" ]; then msg cert_input_empty >&2; exit 1; fi
         if command -v openssl >/dev/null 2>&1; then
           if [ "$kind" = crt ]; then

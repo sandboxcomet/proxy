@@ -9,9 +9,11 @@
 missing, and builds `tls.yml` from the certificates in `certs`.
 
 If there is no complete pair in `certs`, the setup can create `cert.crt` and `cert.key`
-from pasted PEM values. Paste the certificate (including any chain) first, then type
-`DONE` on its own line; repeat for the private key, whose input is hidden. Existing files
-are kept. When OpenSSL is available, it checks the PEM values and that the pair matches.
+from pasted PEM values. Paste the certificate first, then paste the private key when
+prompted; private key input is hidden. Each step completes after its PEM end line (press
+Enter if the paste did not include its final newline). To install a certificate chain,
+place the full chain in a `.crt` file instead. Existing files are kept. When OpenSSL is
+available, it checks the PEM values and that the pair matches.
 You can also stop or continue with Traefik's self-signed certificate. A self-signed
 certificate does not work with Cloudflare Full (strict).
 

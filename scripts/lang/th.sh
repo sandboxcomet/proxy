@@ -20,11 +20,11 @@ msg_text() {
     creds_updated)  printf '%s' 'อัปเดตรหัสผ่าน dashboard แล้ว' ;;
     no_certs)       printf '%s' 'ไม่พบคู่ใบรับรองใน certs/\nสร้างไฟล์โดยวางใบรับรองและ private key หรือเลือกตัวเลือกอื่น' ;;
     cert_create)    printf '%s' 'สร้างไฟล์โดยวางใบรับรองและ private key' ;;
-    cert_paste)     printf '%s' 'วางใบรับรอง PEM (รวม chain ถ้ามี) แล้วพิมพ์ DONE ในบรรทัดใหม่:' ;;
-    key_paste)      printf '%s' 'วาง private key แบบ PEM แล้วพิมพ์ DONE ในบรรทัดใหม่ (ไม่แสดงค่าที่พิมพ์):' ;;
+    cert_paste)     printf '%s' 'วางใบรับรอง PEM แล้วกด Enter หลังบรรทัด END CERTIFICATE หากจำเป็น:' ;;
+    key_paste)      printf '%s' 'วาง private key แบบ PEM (ไม่แสดงค่าที่พิมพ์) แล้วกด Enter หลังบรรทัด END หากจำเป็น:' ;;
     cert_preserved) printf '%s' 'ใช้ไฟล์ %s ที่มีอยู่แล้ว' ;;
     cert_created)   printf '%s' 'สร้าง %s แล้ว' ;;
-    cert_input_aborted) printf '%s' 'ข้อมูลสิ้นสุดก่อน DONE จึงไม่ได้เขียนไฟล์' ;;
+    cert_input_aborted) printf '%s' 'ข้อมูลสิ้นสุดก่อนบรรทัด END จึงไม่ได้เขียนไฟล์' ;;
     cert_input_empty) printf '%s' 'ไม่ได้กรอกข้อมูล จึงไม่ได้เขียนไฟล์' ;;
     cert_invalid)   printf '%s' 'PEM ของ %s ไม่ถูกต้อง จึงหยุดการติดตั้ง' ;;
     cert_mismatch)  printf '%s' 'ใบรับรองและ private key ไม่ตรงกัน จึงหยุดการติดตั้ง' ;;

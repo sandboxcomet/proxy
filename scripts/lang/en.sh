@@ -21,11 +21,11 @@ msg_text() {
     creds_updated)  printf '%s' 'Dashboard credentials updated.' ;;
     no_certs)       printf '%s' 'No complete certificate pair found in certs/.\nCreate the files by pasting your certificate and private key, or choose another option.' ;;
     cert_create)    printf '%s' 'Create certificate files by pasting their contents' ;;
-    cert_paste)     printf '%s' 'Paste the PEM certificate (including any chain), then enter DONE on a new line:' ;;
-    key_paste)      printf '%s' 'Paste the PEM private key, then enter DONE on a new line (input is hidden):' ;;
+    cert_paste)     printf '%s' 'Paste the PEM certificate. Press Enter after the END CERTIFICATE line if needed:' ;;
+    key_paste)      printf '%s' 'Paste the PEM private key (input is hidden). Press Enter after its END line if needed:' ;;
     cert_preserved) printf '%s' 'Keeping existing %s.' ;;
     cert_created)   printf '%s' 'Created %s.' ;;
-    cert_input_aborted) printf '%s' 'Input ended before DONE; file was not written.' ;;
+    cert_input_aborted) printf '%s' 'Input ended before the PEM end line; file was not written.' ;;
     cert_input_empty) printf '%s' 'Input is empty; file was not written.' ;;
     cert_invalid)   printf '%s' 'Invalid PEM for %s; deployment stopped.' ;;
     cert_mismatch)  printf '%s' 'The certificate and private key do not match; deployment stopped.' ;;
