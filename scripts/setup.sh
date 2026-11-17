@@ -253,7 +253,7 @@ if [ ${#pairs[@]} -eq 0 ]; then
         echo "tls: {}"
       } > tls.yml
       msg tls_selfsigned
-      docker compose up -d --remove-orphans
+      docker compose up -d
       exit 0
       ;;
     *) msg no_certs_stop >&2; exit 1 ;;
@@ -296,4 +296,4 @@ done
 
 msg tls_summary "${#pairs[@]}" "${pairs[*]}" "$default"
 
-docker compose up -d --remove-orphans
+docker compose up -d
